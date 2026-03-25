@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Mensajeria</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="brand-header">
+    <div class="brand-wrap">
+      <div class="brand-logo-wrap">
+        <img class="brand-logo" src="logo.png" alt="Logo Acuasan" />
+      </div>
+      <div class="brand-copy">
+        <h1>ACUASAN E.I.C.E - E.S.P</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+  <h2 class="page-title">Mensajeria</h2>
+
+  <div class="controls">
+    <label>Archivo (.xlsx o .csv): <input id="file" type="file" accept=".xlsx,.xls,.csv" /></label><br>
+    <label>Código de país (sin +): <input id="country" value="57" style="width:90px" /></label><br>
+    <label>Plantilla de mensaje:</label><br>
+    <textarea id="msg" rows="3" cols="80">Hola {nombre}, somos Tienda X. Información importante: </textarea><br>
+    <div class="small">Tras cargar el archivo, verás abajo la lista de campos disponibles.</div>
+    <div class="small">Estos campos los podrás usar para personalizar el mensaje por cada usuario. Paso 1: escribe el campo entre llaves, por ejemplo {nombre}. Paso 2: pulsa Generar/Actualizar vista previa para revisar.</div>
+    <div class="small">Asegúrate de abrir esta página en el navegador/perfil que tenga iniciada la sesión de web.whatsapp.com con tu cuenta Business.</div>
+    <div class="action-buttons">
+      <button id="generate">Generar / Actualizar vista previa</button>
+      <button id="openNext">Abrir siguiente</button>
+    </div>
+  </div>
+
+  <div id="status" class="small"></div>
+
+  <div id="placeholdersArea" style="display:none">
+    <div class="small">Campos disponibles (úsalos con llaves):</div>
+    <div id="placeholdersList" class="placeholders"></div>
+  </div>
+
+  <table id="previewTbl" style="display:none">
+    <thead>
+      <tr><th>#</th><th>Teléfono</th><th>Nombre</th><th>Mensaje final</th><th>Acción</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
